@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: whatsapp-group-directory
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true
+    # Free plan does not support persistent disks, so data/db.json will
+    # reset on every deploy/restart on the free tier. If you upgrade to a
+    # paid instance type, uncomment the block below to persist your data:
+    #
+    # disk:
+    #   name: data
+    #   mountPath: /opt/render/project/src/data
+    #   sizeGB: 1
